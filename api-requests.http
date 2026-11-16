@@ -1,0 +1,149 @@
+### ============================================================
+###  TOOLSHARE — API HTTP Requests (REST Client for VS Code)
+###  Remplacez les valeurs entre {{variables}} selon votre besoin
+### ============================================================
+
+### ---------------------------
+###  Installation
+### ---------------------------
+
+### Vérifier l'état de l'installation
+GET http://localhost:3000/api/installation/status
+
+### Installer l'application (premier admin)
+POST http://localhost:3000/api/installation/install
+
+### ---------------------------
+###  Authentification
+### ---------------------------
+    
+### Connexion — récupérer un token
+# @name login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@tool",
+    "password": "un_mot_de_passe_solide"
+}
+
+### ---------------------------
+###  Variables globales
+###  Copiez votre token ici après connexion
+### ---------------------------
+
+@token = votre_token_jwt_ici
+@storeId = id_du_magasin
+@userId = id_de_l_utilisateur
+@managerId = id_du_gestionnaire
+
+### ---------------------------
+###  Utilisateurs (admin only)
+### ---------------------------
+
+### Lister tous les utilisateurs
+GET http://localhost:3000/api/users
+Authorization: Bearer {{token}}
+
+### Créer un utilisateur
+POST http://localhost:3000/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Jean Dupont",
+    "email": "jean@example.com",
+    "role": "customer",
+    "password": "motdepasse123"
+}
+
+### ---------------------------
+###  Magasins (auth requis)
+### ---------------------------
+
+### Lister les magasins
+GET http://localhost:3000/api/stores
+Authorization: Bearer {{token}}
+
+### Détails d'un magasin
+GET http://localhost:3000/api/stores/{{storeId}}
+Authorization: Bearer {{token}}
+
+### Créer un magasin (admin only)
+POST http://localhost:3000/api/stores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Magasin A",
+    "location": "Safi"
+}
+
+### Modifier un magasin (admin only)
+PATCH http://localhost:3000/api/stores/{{storeId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Magasin A (Mis à jour)"
+}
+
+### Désactiver un magasin (admin only)
+PATCH http://localhost:3000/api/stores/{{storeId}}/deactivate
+Authorization: Bearer {{token}}
+
+### Réactiver un magasin (admin only)
+PATCH http://localhost:3000/api/stores/{{storeId}}/activate
+Authorization: Bearer {{token}}
+
+### ---------------------------
+###  Gestionnaires (admin only)
+### ---------------------------
+
+### Créer un gestionnaire
+POST http://localhost:3000/api/managers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Gestionnaire Exemple",
+    "email": "gestionnaire@example.com",
+    "password": "motdepasse123",
+    "storeId": "{{storeId}}"
+}
+
+### Affecter un gestionnaire à un magasin
+PATCH http://localhost:3000/api/managers/{{managerId}}/store
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "storeId": "{{storeId}}"
+}
+
+### ---------------------------
+###  Profil (utilisateur connecté)
+### ---------------------------
+
+### Voir mon profil
+GET http://localhost:3000/api/me
+Authorization: Bearer {{token}}
+
+### Modifier mon profil
+PATCH http://localhost:3000/api/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Nouveau Nom"
+}
+
+### Changer mon mot de passe
+PATCH http://localhost:3000/api/me/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "currentPassword": "ancien_mot_de_passe",
+    "newPassword": "nouveau_mot_de_passe"
+}
