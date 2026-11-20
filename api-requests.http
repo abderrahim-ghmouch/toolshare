@@ -23,8 +23,8 @@ POST http://localhost:3000/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "admin@tool",
-    "password": "un_mot_de_passe_solide"
+    "email": "albertcamus@gmail.com",
+    "password": "qwert1234"
 }
 
 ### ---------------------------
@@ -32,10 +32,10 @@ Content-Type: application/json
 ###  Copiez votre token ici après connexion
 ### ---------------------------
 
-@token = votre_token_jwt_ici
-@storeId = id_du_magasin
-@userId = id_de_l_utilisateur
-@managerId = id_du_gestionnaire
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YWY1ZGI2ODlhYTZjZTRhNDQzZTM0MzYiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTQ4NDEzNzcsImV4cCI6MTc5NDkyNzc3N30.l-lII5vyR5NljoJXSep90472--E92YFvjojUT3UgOSs
+@storeId =6afb1db82f4f460461b6addb
+@userId =
+@managerId =6afb1f262f4f460461b6addd
 
 ### ---------------------------
 ###  Utilisateurs (admin only)
@@ -51,9 +51,9 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "Jean Dupont",
-    "email": "jean@example.com",
-    "role": "customer",
+    "name": "sismail",
+    "email": "jean@gmail.com",
+    "role": "user",
     "password": "motdepasse123"
 }
 
@@ -75,8 +75,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "Magasin A",
-    "location": "Safi"
+    "name": "Magasin b",
+    "location": "rabat"
 }
 
 ### Modifier un magasin (admin only)
@@ -85,7 +85,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "Magasin A (Mis à jour)"
+    "name": "Magasin A "
 }
 
 ### Désactiver un magasin (admin only)
@@ -106,9 +106,9 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "Gestionnaire Exemple",
-    "email": "gestionnaire@example.com",
-    "password": "motdepasse123",
+    "name": "abderrahim ghmouch",
+    "email": "abderrahin@gmail.com",
+    "password": "qwert9822",
     "storeId": "{{storeId}}"
 }
 
@@ -135,7 +135,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "Nouveau Nom"
+    "name": "albert"
 }
 
 ### Changer mon mot de passe

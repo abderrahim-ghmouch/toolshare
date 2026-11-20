@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --check app.js && node --check server.js && find src -name '*.js' -exec node --check {} \\;"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
